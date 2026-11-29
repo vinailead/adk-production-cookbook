@@ -11,6 +11,7 @@ export async function streamAgentRun(params: {
   userId: string;
   maxBudgetUsd: number;
   simulateFailure?: string;
+  extraBody?: Record<string, unknown>;
   signal?: AbortSignal;
   onFrame: (frame: SseFrame) => void;
 }): Promise<void> {
@@ -31,6 +32,7 @@ export async function streamAgentRun(params: {
       thread_id: params.threadId,
       user_id: params.userId,
       max_budget_usd: params.maxBudgetUsd,
+      ...(params.extraBody || {}),
     }),
   });
 

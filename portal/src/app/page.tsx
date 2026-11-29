@@ -105,11 +105,12 @@ export default function HomePage() {
 
       <section id="roadmap" style={{ marginTop: "3.5rem" }}>
         <div className="section-head">
-          <h2 className="section-title">▸ Flagship Reference Blueprint</h2>
+          <h2 className="section-title">▸ Reference Blueprints ({blueprints.length} Live)</h2>
           <span className="mono" style={{ fontSize: "0.76rem", color: "var(--ink-dim)" }}>
-            all 10 pillars unified · port :8020
+            end-to-end deployable reference apps
           </span>
         </div>
+        <div style={{ display: "grid", gap: "1.25rem" }}>
         {blueprints.map((bp) => (
           <article key={bp.slug} className="recipe-card">
             <span className="card-watermark" aria-hidden="true">
@@ -139,11 +140,12 @@ export default function HomePage() {
                 Architecture Guide <ArrowUpRight size={14} />
               </Link>
               <Link href={`/blueprints/${bp.slug}/play`} className="btn btn-primary">
-                <Play size={13} /> Launch Command Center
+                <Play size={13} /> {bp.slug === "aegis-compliance-auditor" ? "Open Prototype → Prod Workbench" : "Launch Command Center"}
               </Link>
             </div>
           </article>
         ))}
+        </div>
       </section>
 
       {plannedRecipes.length > 0 && (

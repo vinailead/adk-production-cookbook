@@ -1,0 +1,58 @@
+[
+  {
+    "clause_id": "GDPR-ART-33",
+    "framework": "GDPR",
+    "section": "Article 33 — Breach Notification to Supervisory Authority",
+    "effective_date": "2018-05-25",
+    "severity": "critical",
+    "requirement_quote": "Controllers must notify the competent supervisory authority of a personal data breach without undue delay and, where feasible, not later than 72 hours after becoming aware of it."
+  },
+  {
+    "clause_id": "GDPR-ART-17",
+    "framework": "GDPR",
+    "section": "Article 17 — Right to Erasure",
+    "effective_date": "2018-05-25",
+    "severity": "high",
+    "requirement_quote": "Personal data must be erased without undue delay across operational and downstream analytical stores when no lawful retention basis remains."
+  },
+  {
+    "clause_id": "EU-AI-ACT-ART-14",
+    "framework": "EU AI Act",
+    "section": "Article 14 & 72 — Human Oversight & Post-Market Monitoring",
+    "effective_date": "2026-08-02",
+    "severity": "critical",
+    "requirement_quote": "High-risk AI systems must enable effective human oversight, intervention/override audit trails, and continuous post-market performance and bias monitoring."
+  },
+  {
+    "clause_id": "PCI-DSS-4-REQ-3.3",
+    "framework": "PCI-DSS 4.0",
+    "section": "Requirement 3.3 & 3.4 — Masking & Non-Storage of Sensitive PAN",
+    "effective_date": "2025-03-31",
+    "severity": "critical",
+    "requirement_quote": "Primary Account Numbers (PAN) must be masked whenever displayed or logged and must never be written in plaintext or diagnostic debug logs beyond strictly authorized business need."
+  },
+  {
+    "clause_id": "HIPAA-164.312",
+    "framework": "HIPAA",
+    "section": "45 CFR 164.312 — Technical Safeguards & Encryption",
+    "effective_date": "2013-09-23",
+    "severity": "high",
+    "requirement_quote": "Covered entities and business associates must encrypt electronic PHI at rest and in transit, enforce unique access controls, and maintain signed BAAs."
+  },
+  {
+    "clause_id": "SOC2-CC6.1",
+    "framework": "SOC 2",
+    "section": "Trust Services Criteria CC6.1 & CC7.2 — Logical Access & Monitoring",
+    "effective_date": "2024-01-01",
+    "severity": "high",
+    "requirement_quote": "Entities must restrict logical access via MFA and periodic access reviews, and retain tamper-evident audit logs for anomaly detection."
+  },
+  {
+    "clause_id": "NIST-AI-RMF-GOV-1",
+    "framework": "NIST AI RMF",
+    "section": "GOVERN 1.2 & MEASURE 2.6 — Accountability & Continuous Eval",
+    "effective_date": "2024-07-26",
+    "severity": "medium",
+    "requirement_quote": "Organizations must define human accountability for AI outputs and run repeatable pre-deployment simulation and post-deployment regression evaluations."
+  }
+]

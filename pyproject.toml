@@ -12,6 +12,7 @@ members = [
     "cookbooks/09-actions-mcp-human-approval",
     "cookbooks/10-simulation-adk-eval-ci-gate",
     "blueprints/cloudpulse-ops-command-center",
+    "blueprints/aegis-compliance-auditor",
 ]
 
 [tool.ruff]
@@ -39,4 +40,5 @@ testpaths = [
     "cookbooks/09-actions-mcp-human-approval/tests",
     "cookbooks/10-simulation-adk-eval-ci-gate/tests",
     "blueprints/cloudpulse-ops-command-center/tests",
+    "blueprints/aegis-compliance-auditor/tests",
 ]
