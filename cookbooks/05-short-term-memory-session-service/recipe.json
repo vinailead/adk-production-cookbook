@@ -1,0 +1,29 @@
+{
+  "number": "05",
+  "slug": "short-term-memory-session-service",
+  "pillar": "Thread Memory",
+  "title": "Short-Term Memory with ADK SessionService",
+  "summary": "Maintain multi-turn CloudPulse support threads using Google ADK SessionService, typed session.state extraction, and explicit thread inspection and reset endpoints.",
+  "difficulty": "intermediate",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 12,
+  "runMinutes": 5,
+  "port": 8005,
+  "stack": ["google-adk", "session-service", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Our workspace is on Pro tier with 42 seats.",
+    "What overage rate applies to us if we add 10 seats next week?",
+    "And what is our monthly SLA uptime guarantee?"
+  ],
+  "capabilities": [
+    "adk-session-service",
+    "multi-turn-thread-history",
+    "typed-session-state",
+    "thread-reset-endpoint"
+  ]
+}

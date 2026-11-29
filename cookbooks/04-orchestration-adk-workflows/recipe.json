@@ -1,0 +1,30 @@
+{
+  "number": "04",
+  "slug": "orchestration-adk-workflows",
+  "pillar": "Orchestration",
+  "title": "Deterministic Routing & ADK Workflow Agents",
+  "summary": "Combine code-first intent routing with ADK ParallelAgent and SequentialAgent to cap token budgets, skip unnecessary tool calls, and slash time-to-first-token.",
+  "difficulty": "intermediate",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 13,
+  "runMinutes": 5,
+  "port": 8004,
+  "stack": ["google-adk", "parallel-agent", "sequential-agent", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Explain the difference between Pro and Enterprise SLA credits.",
+    "Is US-East API degraded right now, and what SLA credit applies to Pro workspaces?",
+    "Check EU-West webhook status today."
+  ],
+  "capabilities": [
+    "deterministic-code-router",
+    "adk-parallel-agent",
+    "adk-sequential-agent",
+    "per-route-token-caps",
+    "route-telemetry-sse"
+  ]
+}

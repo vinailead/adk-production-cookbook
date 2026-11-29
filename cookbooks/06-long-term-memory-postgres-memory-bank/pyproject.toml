@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-06-long-term-memory-postgres-memory-bank"
+version = "0.1.0"
+description = "Recipe 06: Durable cross-thread customer memory scoped per user_id."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r06_long_memory"]

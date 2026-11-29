@@ -1,0 +1,42 @@
+[tool.uv.workspace]
+members = [
+    "packages/adk-resilience",
+    "cookbooks/01-foundation-resilient-adk",
+    "cookbooks/02-knowledge-compiled-rag",
+    "cookbooks/03-grounding-live-status",
+    "cookbooks/04-orchestration-adk-workflows",
+    "cookbooks/05-short-term-memory-session-service",
+    "cookbooks/06-long-term-memory-postgres-memory-bank",
+    "cookbooks/07-observability-otel-phoenix-cloud-trace",
+    "cookbooks/08-guardrails-adk-callbacks-model-armor",
+    "cookbooks/09-actions-mcp-human-approval",
+    "cookbooks/10-simulation-adk-eval-ci-gate",
+    "blueprints/cloudpulse-ops-command-center",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"
+testpaths = [
+    "packages/adk-resilience/tests",
+    "cookbooks/01-foundation-resilient-adk/tests",
+    "cookbooks/02-knowledge-compiled-rag/tests",
+    "cookbooks/03-grounding-live-status/tests",
+    "cookbooks/04-orchestration-adk-workflows/tests",
+    "cookbooks/05-short-term-memory-session-service/tests",
+    "cookbooks/06-long-term-memory-postgres-memory-bank/tests",
+    "cookbooks/07-observability-otel-phoenix-cloud-trace/tests",
+    "cookbooks/08-guardrails-adk-callbacks-model-armor/tests",
+    "cookbooks/09-actions-mcp-human-approval/tests",
+    "cookbooks/10-simulation-adk-eval-ci-gate/tests",
+    "blueprints/cloudpulse-ops-command-center/tests",
+]

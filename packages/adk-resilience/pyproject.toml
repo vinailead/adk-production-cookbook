@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adk-resilience"
+version = "0.1.0"
+description = "Shared Google ADK multi-provider failover, circuit breaker, in-loop budget guard, security, and observability spine."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "google-adk>=1.0.0",
+    "litellm>=1.60.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "structlog>=24.4.0",
+    "prometheus-client>=0.21.0",
+    "httpx>=0.28.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adk_resilience"]

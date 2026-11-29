@@ -1,0 +1,55 @@
+name: CI — Offline ADLC Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    env:
+      PROVIDER_MODE: mock
+      ENABLE_CHAOS_HEADERS: "true"
+      GEMINI_API_KEY: "dummy-ci-placeholder-key"
+      ANTHROPIC_API_KEY: "dummy-ci-placeholder-key"
+      OPENAI_API_KEY: "dummy-ci-placeholder-key"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Validate recipe schemas & build portal content
+        run: |
+          npm run validate
+          npm run build:content
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Python workspace dependencies
+        run: uv sync --all-packages --dev
+
+      - name: Lint Python with ruff
+        run: uv run ruff check packages cookbooks blueprints
+
+      - name: Run offline pytest suite ($0 API spend)
+        run: uv run pytest -v
+
+      - name: Run Recipe 10 Pre-Production ADK Eval CI Release Gate
+        run: uv run python -m r10_eval_gate.cli --min-pass-rate 1.0
+
+      - name: Build Next.js portal
+        run: |
+          npm --prefix portal ci
+          npm --prefix portal run build

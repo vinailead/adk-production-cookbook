@@ -1,0 +1,71 @@
+x-common-env: &common-env
+  PROVIDER_MODE: ${PROVIDER_MODE:-mock}
+  ENABLE_CHAOS_HEADERS: ${ENABLE_CHAOS_HEADERS:-true}
+  CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+
+services:
+  recipe-01:
+    build: { context: ., dockerfile: cookbooks/01-foundation-resilient-adk/Dockerfile }
+    ports: ["8001:8001"]
+    environment: { <<: *common-env, PORT: "8001" }
+
+  recipe-02:
+    build: { context: ., dockerfile: cookbooks/02-knowledge-compiled-rag/Dockerfile }
+    ports: ["8002:8002"]
+    environment: { <<: *common-env, PORT: "8002" }
+
+  recipe-03:
+    build: { context: ., dockerfile: cookbooks/03-grounding-live-status/Dockerfile }
+    ports: ["8003:8003"]
+    environment: { <<: *common-env, PORT: "8003" }
+
+  recipe-04:
+    build: { context: ., dockerfile: cookbooks/04-orchestration-adk-workflows/Dockerfile }
+    ports: ["8004:8004"]
+    environment: { <<: *common-env, PORT: "8004" }
+
+  recipe-05:
+    build: { context: ., dockerfile: cookbooks/05-short-term-memory-session-service/Dockerfile }
+    ports: ["8005:8005"]
+    environment: { <<: *common-env, PORT: "8005" }
+
+  recipe-06:
+    build: { context: ., dockerfile: cookbooks/06-long-term-memory-postgres-memory-bank/Dockerfile }
+    ports: ["8006:8006"]
+    environment: { <<: *common-env, PORT: "8006", MEMORY_DB_PATH: "/tmp/cloudpulse_r06_memory.db" }
+
+  recipe-07:
+    build: { context: ., dockerfile: cookbooks/07-observability-otel-phoenix-cloud-trace/Dockerfile }
+    ports: ["8007:8007"]
+    environment: { <<: *common-env, PORT: "8007" }
+
+  recipe-08:
+    build: { context: ., dockerfile: cookbooks/08-guardrails-adk-callbacks-model-armor/Dockerfile }
+    ports: ["8008:8008"]
+    environment: { <<: *common-env, PORT: "8008" }
+
+  recipe-09:
+    build: { context: ., dockerfile: cookbooks/09-actions-mcp-human-approval/Dockerfile }
+    ports: ["8009:8009"]
+    environment: { <<: *common-env, PORT: "8009" }
+
+  recipe-10:
+    build: { context: ., dockerfile: cookbooks/10-simulation-adk-eval-ci-gate/Dockerfile }
+    ports: ["8010:8010"]
+    environment: { <<: *common-env, PORT: "8010" }
+
+  blueprint-ops:
+    build: { context: ., dockerfile: blueprints/cloudpulse-ops-command-center/Dockerfile }
+    ports: ["8020:8020"]
+    environment: { <<: *common-env, PORT: "8020", MEMORY_DB_PATH: "/tmp/cloudpulse_blueprint_memory.db" }
+
+  portal:
+    build: { context: ., dockerfile: portal/Dockerfile }
+    ports: ["3000:3000"]
+    depends_on: [recipe-01, recipe-02, recipe-03, recipe-04, recipe-05, recipe-06, recipe-07, recipe-08, recipe-09, recipe-10, blueprint-ops]
+    environment:
+      NODE_ENV: production

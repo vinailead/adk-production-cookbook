@@ -1,0 +1,28 @@
+{
+  "number": "06",
+  "slug": "long-term-memory-postgres-memory-bank",
+  "pillar": "User Memory",
+  "title": "Durable Customer Memory with SQLite & Postgres",
+  "summary": "Persist verified tenant billing preferences and account facts across fresh threads and restarts using a durable MemoryStore scoped by authenticated user_id.",
+  "difficulty": "advanced",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 14,
+  "runMinutes": 6,
+  "port": 8006,
+  "stack": ["google-adk", "memory-service", "sqlite", "postgres-ready", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Remember that our billing contact prefers annual PO invoices with Net-30 terms.",
+    "In this brand-new thread, summarize our saved account billing preferences."
+  ],
+  "capabilities": [
+    "durable-user-memory",
+    "cross-thread-recall",
+    "tenant-isolation",
+    "memory-crud-endpoints"
+  ]
+}

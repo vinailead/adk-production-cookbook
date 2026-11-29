@@ -1,0 +1,17 @@
+{
+  "name": "adk-production-cookbooks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade Google ADK cookbooks with multi-provider failover, ADLC governance, and interactive SSE playground.",
+  "scripts": {
+    "validate": "node scripts/validate-recipes.mjs",
+    "build:content": "node scripts/build-content.mjs",
+    "new:cookbook": "node scripts/new-cookbook.mjs",
+    "portal:dev": "npm run validate && npm run build:content && npm --prefix portal run dev",
+    "portal:build": "npm run validate && npm run build:content && npm --prefix portal run build",
+    "portal:start": "npm --prefix portal run start"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

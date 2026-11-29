@@ -1,0 +1,29 @@
+{
+  "number": "09",
+  "slug": "actions-mcp-human-approval",
+  "pillar": "Actions",
+  "title": "Human-Approved Refunds & Credits via ADK MCP",
+  "summary": "Let CloudPulse propose SLA credits or refunds through an MCP tool boundary while FastAPI owns policy checks, human-in-the-loop approval state transitions, sandbox execution, and immutable audit logs.",
+  "difficulty": "advanced",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 18,
+  "runMinutes": 8,
+  "port": 8009,
+  "stack": ["google-adk", "mcp-boundary", "hitl-approval", "stripe-sandbox-ready", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-pro",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Apply a $300 SLA credit to invoice INV-2026-881 for yesterday's US-East outage.",
+    "Issue a $120 refund on invoice INV-2026-904 due to duplicate seat overage."
+  ],
+  "capabilities": [
+    "mcp-action-proposal-boundary",
+    "human-in-the-loop-approval",
+    "policy-threshold-enforcement",
+    "idempotent-state-machine",
+    "immutable-audit-log"
+  ]
+}

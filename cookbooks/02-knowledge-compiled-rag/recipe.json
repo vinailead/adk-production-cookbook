@@ -1,0 +1,32 @@
+{
+  "number": "02",
+  "slug": "knowledge-compiled-rag",
+  "pillar": "Knowledge",
+  "title": "Domain Knowledge & Typed Citations",
+  "summary": "Compile CloudPulse SLA, billing, refund, and security policies into a hybrid SQLite FTS5 + vector knowledge layer with typed per-field citations and explicit not_determinable refusals.",
+  "difficulty": "intermediate",
+  "status": "live",
+  "phase": 1,
+  "readMinutes": 13,
+  "runMinutes": 5,
+  "port": 8002,
+  "stack": ["google-adk", "adk-resilience", "sqlite-fts5", "hybrid-rag", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"],
+    "embedding": "text-embedding-004 / local-trigram-cosine"
+  },
+  "starterPrompts": [
+    "What SLA credit percentage applies if Pro uptime drops below 99.5%?",
+    "How are seat overages billed on Pro vs Enterprise plans?",
+    "Can we request a refund 45 days after an annual invoice?",
+    "Does CloudPulse support HIPAA BAA on Starter tier?"
+  ],
+  "capabilities": [
+    "compiled-kb-artifacts",
+    "hybrid-fts5-vector-retrieval",
+    "typed-citations-sse",
+    "not-determinable-refusal",
+    "multi-provider-failover"
+  ]
+}

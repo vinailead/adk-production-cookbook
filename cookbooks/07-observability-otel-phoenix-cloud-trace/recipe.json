@@ -1,0 +1,28 @@
+{
+  "number": "07",
+  "slug": "observability-otel-phoenix-cloud-trace",
+  "pillar": "Observability",
+  "title": "OpenTelemetry Tracing with Phoenix & Cloud Trace",
+  "summary": "Capture per-request OpenTelemetry execution trees (agent.run, KB retrieval, failover spans) with strict span PII redaction and attach human feedback via POST /feedback.",
+  "difficulty": "advanced",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 14,
+  "runMinutes": 6,
+  "port": 8007,
+  "stack": ["google-adk", "opentelemetry", "arize-phoenix", "cloud-trace", "prometheus", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Trace a Pro seat overage inquiry and inspect the OTel span tree.",
+    "Check Enterprise HIPAA BAA policy with Gemini outage simulation."
+  ],
+  "capabilities": [
+    "opentelemetry-sdk-spans",
+    "span-pii-redaction",
+    "trace-inspection-api",
+    "human-feedback-correlation"
+  ]
+}

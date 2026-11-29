@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-01-foundation-resilient-adk"
+version = "0.1.0"
+description = "Recipe 01: Production-shaped FastAPI + Google ADK service with multi-provider failover and SSE streaming."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r01_foundation"]

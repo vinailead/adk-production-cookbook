@@ -1,0 +1,30 @@
+{
+  "number": "03",
+  "slug": "grounding-live-status",
+  "pillar": "Grounding",
+  "title": "Live Status & Web Grounding Across Failover",
+  "summary": "Combine static CloudPulse policies with live incident status and recent product updates using provider-agnostic ADK grounding tools that survive Gemini-to-Claude failover.",
+  "difficulty": "intermediate",
+  "status": "live",
+  "phase": 1,
+  "readMinutes": 12,
+  "runMinutes": 5,
+  "port": 8003,
+  "stack": ["google-adk", "adk-resilience", "live-grounding", "hybrid-rag", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Is CloudPulse US-East API degraded right now, and would Pro workspaces qualify for SLA credits?",
+    "What is the current status of EU-West webhooks today?",
+    "Did CloudPulse ship any billing or overage release updates recently?"
+  ],
+  "capabilities": [
+    "live-status-grounding",
+    "hybrid-static-plus-live-sources",
+    "failover-safe-grounding-tools",
+    "freshness-routing",
+    "typed-origin-citations"
+  ]
+}

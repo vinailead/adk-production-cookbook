@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-09-actions-mcp-human-approval"
+version = "0.1.0"
+description = "Recipe 09: Human-approved billing actions via MCP boundary, policy engine, and audit trail."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r09_actions_mcp"]

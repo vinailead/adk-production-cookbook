@@ -1,0 +1,22 @@
+{
+  "number": "__NUMBER__",
+  "slug": "__SLUG__",
+  "pillar": "__PILLAR__",
+  "title": "__PILLAR__ Recipe on Google ADK",
+  "summary": "Production-shaped FastAPI + Google ADK recipe extending the CloudPulse Support & Billing Copilot.",
+  "difficulty": "intermediate",
+  "status": "live",
+  "phase": 2,
+  "readMinutes": 12,
+  "runMinutes": 6,
+  "port": __PORT__,
+  "stack": ["google-adk", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini"]
+  },
+  "starterPrompts": [
+    "Test prompt for __SLUG__"
+  ],
+  "capabilities": ["sse-streaming", "multi-provider-failover"]
+}

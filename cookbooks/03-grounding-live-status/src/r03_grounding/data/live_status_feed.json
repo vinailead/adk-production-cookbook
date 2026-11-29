@@ -1,0 +1,39 @@
+{
+  "feed_version": "2026-11-29T09:00:00Z",
+  "incidents": [
+    {
+      "incident_id": "INC-2026-1129-01",
+      "region": "us-east-1",
+      "component": "Core Ingestion API",
+      "status": "degraded",
+      "impact": "Elevated p99 latency (1.8s) and intermittent HTTP 503 responses on ingest endpoints since 08:15 UTC (45 min ongoing; projected monthly uptime 99.89% for affected Pro workspaces).",
+      "summary": "US-East Core Ingestion API experiencing elevated latency and partial 503 errors; mitigation traffic shift to us-east-2 in progress.",
+      "updated_at": "2026-11-29T08:58:00Z"
+    },
+    {
+      "incident_id": "INC-2026-1128-04",
+      "region": "eu-west-1",
+      "component": "Webhook Dispatcher",
+      "status": "operational",
+      "impact": "All EU-West webhook queues are healthy with 99.99% delivery rate over the last 24 hours.",
+      "summary": "EU-West Webhook Dispatcher is fully operational; brief 4-minute retry backlog yesterday was resolved without data loss.",
+      "updated_at": "2026-11-29T08:30:00Z"
+    }
+  ],
+  "updates": [
+    {
+      "update_id": "REL-2026-11-20",
+      "title": "Real-Time Seat Overage Alerts & Soft-Cap Controls",
+      "published_at": "2026-11-20",
+      "category": "billing",
+      "summary": "Pro workspaces can now enable 80% and 100% seat-cap webhook notifications in Billing Settings; Pro overage rate remains $55/seat/month prorated daily."
+    },
+    {
+      "update_id": "REL-2026-11-12",
+      "title": "Frankfurt EU Residency Pinning GA for Enterprise",
+      "published_at": "2026-11-12",
+      "category": "security",
+      "summary": "Enterprise workspaces can self-enable eu-central-1 storage pinning with zero downtime via the Admin API."
+    }
+  ]
+}

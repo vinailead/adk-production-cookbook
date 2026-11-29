@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-04-orchestration-adk-workflows"
+version = "0.1.0"
+description = "Recipe 04: Deterministic code routing with ADK ParallelAgent and SequentialAgent."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+    "cookbook-02-knowledge-compiled-rag",
+    "cookbook-03-grounding-live-status",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+cookbook-02-knowledge-compiled-rag = { workspace = true }
+cookbook-03-grounding-live-status = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r04_orchestration"]

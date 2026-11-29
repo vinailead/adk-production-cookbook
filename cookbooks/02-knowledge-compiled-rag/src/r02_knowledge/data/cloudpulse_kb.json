@@ -1,0 +1,56 @@
+[
+  {
+    "doc_id": "CP-SLA-001",
+    "title": "CloudPulse Service Level Agreement (SLA) & Credit Schedule",
+    "section": "Monthly Uptime Tiers & Service Credits",
+    "effective_date": "2026-01-15",
+    "category": "sla",
+    "content": "CloudPulse guarantees 99.5% monthly uptime on Starter, 99.9% on Pro, and 99.95% on Enterprise workspaces. For Pro workspaces, monthly uptime between 99.0% and 99.9% qualifies for a 10% service credit, below 99.5% qualifies for a 15% service credit, and below 99.0% qualifies for a 25% service credit on the affected billing cycle. Enterprise workspaces receive 15% credit below 99.95% and 30% below 99.0%. Credit claims must be filed within 15 business days of the incident.",
+    "quote": "Pro uptime between 99.5%-99.9% earns 10% credit; below 99.5% earns 15% credit; below 99.0% earns 25% credit (claim within 15 business days)."
+  },
+  {
+    "doc_id": "CP-BILL-002",
+    "title": "Seat Overage & Proration Billing Policy",
+    "section": "Active Seat Metering & Mid-Cycle Additions",
+    "effective_date": "2026-02-01",
+    "category": "billing",
+    "content": "Starter workspaces include up to 10 seats ($29/seat/month) and block additional invites until upgraded. Pro workspaces ($49/seat/month) allow automatic seat overages billed at $55/seat/month prorated daily from the activation timestamp. Enterprise workspaces ($79/seat/month) include a 10% burst buffer with quarterly true-up at the contracted seat rate without overage penalties.",
+    "quote": "Pro seat overages bill at $55/seat/month prorated daily; Enterprise includes a 10% burst buffer with quarterly true-up at contracted rate."
+  },
+  {
+    "doc_id": "CP-REF-003",
+    "title": "Refund & Invoice Dispute Policy",
+    "section": "Refund Eligibility Window & Approval Thresholds",
+    "effective_date": "2026-01-10",
+    "category": "refunds",
+    "content": "Monthly subscriptions are eligible for a full refund within 14 calendar days of initial charge if usage is below 500 API calls. Annual subscriptions are eligible for a full refund within 30 calendar days of invoice date; requests after 30 days are ineligible for cash refunds and may only receive prorated account credit with Billing Operations approval. Any refund or credit above $250 requires explicit human manager approval before execution.",
+    "quote": "Annual invoices allow full refunds within 30 calendar days; after 30 days cash refunds are ineligible (prorated credit requires Billing Ops approval; >$250 requires human manager approval)."
+  },
+  {
+    "doc_id": "CP-API-004",
+    "title": "API Rate Limits & Webhook Quotas",
+    "section": "Per-Workspace Throughput Caps",
+    "effective_date": "2026-03-01",
+    "category": "api",
+    "content": "CloudPulse enforces token-bucket rate limits per workspace: Starter allows 120 requests/minute (burst 200), Pro allows 1,200 requests/minute (burst 2,000), and Enterprise allows 10,000 requests/minute with dedicated regional ingress. Exceeding limits returns HTTP 429 with a Retry-After header.",
+    "quote": "Rate limits: Starter 120 req/min, Pro 1,200 req/min, Enterprise 10,000 req/min; excess traffic receives HTTP 429 with Retry-After."
+  },
+  {
+    "doc_id": "CP-SEC-005",
+    "title": "Security, Compliance & Identity Controls",
+    "section": "SOC 2 Type II, SSO/SAML, and Data Residency",
+    "effective_date": "2026-02-15",
+    "category": "security",
+    "content": "CloudPulse maintains SOC 2 Type II certification across all plans. SAML 2.0 / OIDC Single Sign-On (SSO) and SCIM provisioning are included on Pro and Enterprise tiers. EU data residency pinning (Frankfurt eu-central-1) and HIPAA Business Associate Agreements (BAA) are available exclusively on Enterprise plans and are not supported on Starter or Pro.",
+    "quote": "SOC 2 Type II covers all plans; SAML SSO/SCIM is on Pro & Enterprise; EU residency pinning and HIPAA BAA are Enterprise-only (not supported on Starter or Pro)."
+  },
+  {
+    "doc_id": "CP-PLAN-006",
+    "title": "CloudPulse Plan Tiers & Audit Log Retention",
+    "section": "Retention Windows & Support SLAs",
+    "effective_date": "2026-01-15",
+    "category": "plans",
+    "content": "Audit log retention is 30 days on Starter, 180 days on Pro, and 7 years immutable WORM storage on Enterprise. Support response targets are 48 business hours on Starter (email), 4 business hours on Pro (email + chat), and 30 minutes 24/7 PagerDuty escalation on Enterprise.",
+    "quote": "Audit log retention: Starter 30d, Pro 180d, Enterprise 7y; support response: Starter 48h, Pro 4h, Enterprise 30m 24/7."
+  }
+]

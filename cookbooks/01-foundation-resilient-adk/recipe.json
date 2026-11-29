@@ -1,0 +1,31 @@
+{
+  "number": "01",
+  "slug": "foundation-resilient-adk",
+  "pillar": "Foundation",
+  "title": "Your First Resilient ADK Agent",
+  "summary": "A production-shaped FastAPI + Google ADK service with SSE streaming, multi-provider failover, circuit breaking, Prometheus metrics, and zero magic.",
+  "difficulty": "beginner",
+  "status": "live",
+  "phase": 1,
+  "readMinutes": 8,
+  "runMinutes": 4,
+  "port": 8001,
+  "stack": ["google-adk", "adk-resilience", "litellm", "fastapi", "structlog", "prometheus"],
+  "models": {
+    "primary": "gemini-2.5-flash",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "How does CloudPulse handle SLA uptime credits across tiers?",
+    "Walk me through how multi-provider failover works during a Gemini outage.",
+    "Explain the two-step boundary for billing refund inquiries."
+  ],
+  "capabilities": [
+    "sse-streaming",
+    "multi-provider-failover",
+    "circuit-breaker",
+    "in-loop-budget-guard",
+    "chaos-fault-injection",
+    "prometheus-metrics"
+  ]
+}

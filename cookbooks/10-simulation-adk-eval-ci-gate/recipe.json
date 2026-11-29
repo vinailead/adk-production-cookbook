@@ -1,0 +1,29 @@
+{
+  "number": "10",
+  "slug": "simulation-adk-eval-ci-gate",
+  "pillar": "Simulation & Eval",
+  "title": "Pre-Production ADK Eval & Synthetic CI Release Gate",
+  "summary": "Execute multi-persona synthetic scenarios across grounding, chaos failover, prompt-injection red-teaming, budget caps, and MCP approval boundaries — and gate CI releases automatically.",
+  "difficulty": "advanced",
+  "status": "live",
+  "phase": 3,
+  "readMinutes": 15,
+  "runMinutes": 6,
+  "port": 8010,
+  "stack": ["google-adk", "adk-eval", "synthetic-personas", "ci-release-gate", "adk-resilience", "fastapi"],
+  "models": {
+    "primary": "gemini-2.5-pro",
+    "fallbacks": ["anthropic/claude-sonnet-4-5", "openai/gpt-4o", "ollama_chat/llama3.2"]
+  },
+  "starterPrompts": [
+    "Run the full 8-scenario pre-production CI release gate and summarize pass/fail metrics.",
+    "Run only red-team security and MCP approval boundary scenarios."
+  ],
+  "capabilities": [
+    "synthetic-persona-suite",
+    "trajectory-and-grounding-scoring",
+    "chaos-failover-eval",
+    "red-team-guardrail-eval",
+    "ci-release-gate-cli"
+  ]
+}

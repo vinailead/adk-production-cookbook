@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+*.sqlite3
+*.db
+
+# Node / Next.js
+node_modules/
+portal/.next/
+portal/out/
+portal/next-env.d.ts
+portal/src/generated/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS / Editors
+.DS_Store
+.vscode/
+.idea/

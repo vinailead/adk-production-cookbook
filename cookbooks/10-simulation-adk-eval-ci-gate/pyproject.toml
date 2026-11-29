@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-10-simulation-adk-eval-ci-gate"
+version = "0.1.0"
+description = "Recipe 10: Pre-production synthetic scenario evaluation, rubric scoring, and CI release gate."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+    "cookbook-02-knowledge-compiled-rag",
+    "cookbook-03-grounding-live-status",
+    "cookbook-08-guardrails-adk-callbacks-model-armor",
+    "cookbook-09-actions-mcp-human-approval",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+cookbook-02-knowledge-compiled-rag = { workspace = true }
+cookbook-03-grounding-live-status = { workspace = true }
+cookbook-08-guardrails-adk-callbacks-model-armor = { workspace = true }
+cookbook-09-actions-mcp-human-approval = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r10_eval_gate"]

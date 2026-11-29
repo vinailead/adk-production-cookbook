@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adk-production-cookbooks.local/schemas/blueprint.schema.json",
+  "title": "ADK Production Cookbook Reference Blueprint Metadata",
+  "type": "object",
+  "required": [
+    "slug",
+    "domain",
+    "title",
+    "summary",
+    "status",
+    "phase",
+    "runMinutes",
+    "stack",
+    "integrations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "domain": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "status": { "type": "string", "enum": ["live", "planned"] },
+    "phase": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "runMinutes": { "type": "integer", "minimum": 1 },
+    "stack": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "integrations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
