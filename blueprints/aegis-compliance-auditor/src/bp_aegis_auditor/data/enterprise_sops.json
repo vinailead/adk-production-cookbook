@@ -1,0 +1,82 @@
+[
+  {
+    "sop_id": "SOP-IAM-001",
+    "title": "Identity, Access Control & Privileged MFA",
+    "owner": "Security Engineering",
+    "last_reviewed": "2026-04-10",
+    "frameworks": ["SOC 2", "HIPAA", "PCI-DSS 4.0"],
+    "summary": "Enforces SSO + FIDO2 MFA for all production infrastructure and quarterly access reviews.",
+    "policy_text": "All production SSH, cloud console, and database sessions require SAML SSO with phishing-resistant MFA. Quarterly access recertification is enforced for engineering and billing ops. Service accounts rotate credentials every 90 days.",
+    "known_gap": null
+  },
+  {
+    "sop_id": "SOP-DATA-002",
+    "title": "Customer Data Retention & Right-to-Erasure",
+    "owner": "Data Governance",
+    "last_reviewed": "2026-02-18",
+    "frameworks": ["GDPR", "SOC 2"],
+    "summary": "Defines 180-day operational retention and erasure SLA workflows across primary stores and backups.",
+    "policy_text": "Primary tenant databases honor customer deletion requests within 30 days. However, cold analytics exports in object storage currently retain unencrypted user email columns for 365 days without automated erasure hooks.",
+    "known_gap": "Cold analytics exports retain unencrypted user emails for 365 days without automated GDPR Art. 17 erasure hooks."
+  },
+  {
+    "sop_id": "SOP-AI-003",
+    "title": "AI Model Governance, Risk Classification & Human Oversight",
+    "owner": "AI Platform Engineering",
+    "last_reviewed": "2026-03-01",
+    "frameworks": ["EU AI Act", "NIST AI RMF"],
+    "summary": "Covers deployment sign-off, prompt evaluation, and automated decision controls for customer-facing LLM agents.",
+    "policy_text": "Production AI models undergo offline accuracy benchmarks before launch. Automated billing and credit-risk scoring agents currently write decisions directly to downstream queues without mandatory human override audit trails or post-market bias monitoring logs.",
+    "known_gap": "Missing mandatory EU AI Act Art. 14 human-oversight override trails and Art. 72 post-market monitoring logs for high-impact automated decisions."
+  },
+  {
+    "sop_id": "SOP-PAY-004",
+    "title": "Payment Card Data Handling & Tokenization",
+    "owner": "Payments Engineering",
+    "last_reviewed": "2026-01-22",
+    "frameworks": ["PCI-DSS 4.0", "SOC 2"],
+    "summary": "Requires tokenized payment processing via PCI Level-1 PSP and forbids PAN storage.",
+    "policy_text": "All live card transactions route through tokenized Stripe payment intents. Legacy webhook retry diagnostics still emit first-6 and last-4 PAN metadata alongside cardholder names into application debug logs with 60-day retention.",
+    "known_gap": "Legacy webhook diagnostics log partial PAN + cardholder metadata into debug logs, violating PCI-DSS 4.0 Req 3.3 / 3.4 PAN masking and minimization controls."
+  },
+  {
+    "sop_id": "SOP-PHI-005",
+    "title": "Healthcare PHI Encryption, Key Management & BAA Controls",
+    "owner": "Healthcare Compliance",
+    "last_reviewed": "2026-05-05",
+    "frameworks": ["HIPAA", "SOC 2"],
+    "summary": "Enforces AES-256 KMS encryption at rest, TLS 1.3 in transit, and signed BAAs for healthcare tenants.",
+    "policy_text": "All PHI repositories use customer-managed KMS AES-256 keys rotated annually, TLS 1.3 everywhere, and strict subprocessor BAA gating before tenant onboarding.",
+    "known_gap": null
+  },
+  {
+    "sop_id": "SOP-INC-006",
+    "title": "Security Incident Response & Regulatory Breach Notification",
+    "owner": "SecOps & Legal",
+    "last_reviewed": "2025-11-12",
+    "frameworks": ["GDPR", "HIPAA", "SOC 2"],
+    "summary": "Defines incident severity triage, containment runbooks, and external supervisory notification timelines.",
+    "policy_text": "Severity-1 data breaches trigger PagerDuty escalation within 15 minutes and forensic triage within 4 hours. Legal notifies EU supervisory authorities and affected enterprise customers within 96 hours of incident confirmation.",
+    "known_gap": "96-hour supervisory notification window violates GDPR Article 33 mandatory 72-hour breach reporting deadline."
+  },
+  {
+    "sop_id": "SOP-VND-007",
+    "title": "Third-Party AI Subprocessor & Model Provider Onboarding",
+    "owner": "Vendor Risk Management",
+    "last_reviewed": "2026-04-28",
+    "frameworks": ["SOC 2", "GDPR", "EU AI Act"],
+    "summary": "Mandates SOC 2 Type II review, DPA/SCC execution, and zero-data-retention API contracts for LLM vendors.",
+    "policy_text": "Every external LLM provider (Gemini, Anthropic, OpenAI) must execute a zero-training DPA, pass annual SOC 2 Type II review, and support regional endpoint pinning before production routing.",
+    "known_gap": null
+  },
+  {
+    "sop_id": "SOP-LOG-008",
+    "title": "Immutable Audit Logging & SIEM Retention",
+    "owner": "Platform Infrastructure",
+    "last_reviewed": "2026-03-19",
+    "frameworks": ["SOC 2", "PCI-DSS 4.0", "HIPAA"],
+    "summary": "Requires tamper-evident WORM audit trails for authentication, billing actions, and model tool executions.",
+    "policy_text": "All admin mutations, human-in-the-loop approvals, and MCP tool executions stream to immutable WORM storage retained for 7 years with SHA-256 hash chaining.",
+    "known_gap": null
+  }
+]

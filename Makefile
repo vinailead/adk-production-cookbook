@@ -1,4 +1,4 @@
-.PHONY: help setup validate build-content lint test eval-gate portal-dev portal-build dev-r01 dev-r02 dev-r03 dev-r04 dev-r05 dev-r06 dev-r07 dev-r08 dev-r09 dev-r10 dev-blueprint compose-up compose-down
+.PHONY: help setup validate build-content lint test eval-gate portal-dev portal-build dev-r01 dev-r02 dev-r03 dev-r04 dev-r05 dev-r06 dev-r07 dev-r08 dev-r09 dev-r10 dev-blueprint dev-aegis compose-up compose-down
 
 help:
 	@echo "ADK Production Cookbooks — Complete 10-Recipe Arc + Flagship Blueprint"
@@ -70,6 +70,9 @@ dev-r10:
 
 dev-blueprint:
 	PROVIDER_MODE=$${PROVIDER_MODE:-mock} MEMORY_DB_PATH=$${MEMORY_DB_PATH:-/tmp/cloudpulse_blueprint_memory.db} uv run uvicorn bp_cloudpulse_ops.main:app --reload --port 8020
+
+dev-aegis:
+	PROVIDER_MODE=$${PROVIDER_MODE:-mock} uv run uvicorn bp_aegis_auditor.main:app --reload --port 8021
 
 compose-up:
 	docker compose up --build

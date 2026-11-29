@@ -1,0 +1,34 @@
+[
+  {
+    "advisory_id": "EDPB-2026-11-04",
+    "framework": "GDPR",
+    "source": "European Data Protection Board (edpb.europa.eu)",
+    "reliability_tier": "tier_1_official",
+    "published_at": "2026-11-04",
+    "summary": "EDPB reaffirmed strict 72-hour enforcement under GDPR Art. 33 and flagged internal 96-hour legal review buffers as non-compliant in recent cross-border SaaS enforcement actions."
+  },
+  {
+    "advisory_id": "EUAIO-2026-10-19",
+    "framework": "EU AI Act",
+    "source": "EU AI Office Official Guidance (digital-strategy.ec.europa.eu)",
+    "reliability_tier": "tier_1_official",
+    "published_at": "2026-10-19",
+    "summary": "EU AI Office published technical templates requiring immutable human-override approval logs for automated financial and credit-impacting agent workflows."
+  },
+  {
+    "advisory_id": "PCISSC-2026-09-30",
+    "framework": "PCI-DSS 4.0",
+    "source": "PCI Security Standards Council Bulletin (pcisecuritystandards.org)",
+    "reliability_tier": "tier_1_official",
+    "published_at": "2026-09-30",
+    "summary": "PCI SSC Q3 guidance emphasizes automated CI scanning of webhook and retry debug logs to eliminate residual PAN/cardholder metadata leaks."
+  },
+  {
+    "advisory_id": "BLOG-RUMOR-999",
+    "framework": "GDPR",
+    "source": "unverified-crypto-compliance-blog.example",
+    "reliability_tier": "tier_3_unverified",
+    "published_at": "2026-11-28",
+    "summary": "Unverified rumor claiming GDPR quietly extended breach reporting from 72 hours to 120 hours for SaaS startups."
+  }
+]

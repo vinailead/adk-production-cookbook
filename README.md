@@ -26,7 +26,8 @@ Across the 10-step arc, a single B2B SaaS support & billing copilot evolves from
 | 08 | Guardrails | [ADK Callbacks, PII Redaction & Model Armor](cookbooks/08-guardrails-adk-callbacks-model-armor/README.md) | `8008` | Live (Phase 2) |
 | 09 | Actions | [Human-Approved Refunds & Credits via ADK MCP](cookbooks/09-actions-mcp-human-approval/README.md) | `8009` | Live (Phase 2) |
 | 10 | Simulation & Eval | [Pre-Production ADK Eval & Synthetic CI Release Gate](cookbooks/10-simulation-adk-eval-ci-gate/README.md) | `8010` | Live (Phase 3) |
-| ◈ | Blueprint | [CloudPulse Ops — Autonomous Support & Billing Command Center](blueprints/cloudpulse-ops-command-center/README.md) | `8020` | Live (Phase 3) |
+| ◈ | Blueprint 01 | [CloudPulse Ops — Autonomous Support & Billing Command Center](blueprints/cloudpulse-ops-command-center/README.md) | `8020` | Live (Phase 3) |
+| ◈ | Blueprint 02 | [Aegis — Dual-Runtime Compliance Auditor (Prototype → Production)](blueprints/aegis-compliance-auditor/README.md) | `8021` | Live (Phase 4) |
 
 ## Quickstart (Zero Paid API Spend)
 

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blueprint-aegis-compliance-auditor"
+version = "0.1.0"
+description = "Dual-runtime (Google ADK + LangGraph) 4-stage forkable Regulatory & Security Compliance Auditor blueprint."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "adk-resilience",
+    "cookbook-07-observability-otel-phoenix-cloud-trace",
+    "langgraph>=0.3.0",
+]
+
+[tool.uv.sources]
+adk-resilience = { workspace = true }
+cookbook-07-observability-otel-phoenix-cloud-trace = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bp_aegis_auditor"]

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { PlayClient } from "@/app/recipes/[slug]/play/PlayClient";
+import { AegisPlayClient } from "./AegisPlayClient";
 import {
   type RecipeItem,
   getBlueprintBySlug,
@@ -23,6 +24,8 @@ export default async function BlueprintPlayPage({
   if (!bp) notFound();
 
   const port = bp.port || 8020;
+  const isAegis = bp.slug === "aegis-compliance-auditor";
+
   const pseudoRecipe: RecipeItem = {
     number: "BP",
     slug: bp.slug,
@@ -31,19 +34,16 @@ export default async function BlueprintPlayPage({
     summary: bp.summary,
     difficulty: "advanced",
     status: "live",
-    phase: 3,
+    phase: bp.phase,
     readMinutes: 15,
     runMinutes: bp.runMinutes,
     port,
     stack: bp.stack,
     models: {
-      primary: "gemini-2.5-flash",
+      primary: "gemini-2.5-pro",
       fallbacks: ["anthropic/claude-sonnet-4-5", "openai/gpt-4o-mini", "ollama_chat/llama3.2"],
     },
-    starterPrompts: bp.starterPrompts || [
-      "Is CloudPulse US-East API degraded right now, and would Pro workspaces qualify for SLA credits?",
-      "Apply a $300 SLA credit to invoice INV-2026-881 for yesterday's US-East outage.",
-    ],
+    starterPrompts: bp.starterPrompts || [],
     capabilities: bp.integrations,
     directory: bp.directory || null,
     markdown: bp.markdown || "",
@@ -62,7 +62,7 @@ export default async function BlueprintPlayPage({
         </div>
         <span className="badge badge-accent">
           <span className="phosphor-dot" aria-hidden="true" />
-          Flagship Blueprint Command Center · :{port}
+          {isAegis ? "Dual-Runtime Prototype → Production Workbench" : "Flagship Blueprint Command Center"} · :{port}
         </span>
       </div>
 
@@ -71,10 +71,14 @@ export default async function BlueprintPlayPage({
         <p style={{ margin: "0.35rem 0 0", color: "var(--ink-soft)" }}>{bp.summary}</p>
       </div>
 
-      <PlayClient
-        recipe={pseudoRecipe}
-        defaultBaseUrl={getDefaultBackendUrl({ number: "BP", port })}
-      />
+      {isAegis ? (
+        <AegisPlayClient blueprint={bp} defaultBaseUrl={`http://localhost:${port}`} />
+      ) : (
+        <PlayClient
+          recipe={pseudoRecipe}
+          defaultBaseUrl={getDefaultBackendUrl({ number: "BP", port })}
+        />
+      )}
     </div>
   );
 }

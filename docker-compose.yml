@@ -63,9 +63,14 @@ services:
     ports: ["8020:8020"]
     environment: { <<: *common-env, PORT: "8020", MEMORY_DB_PATH: "/tmp/cloudpulse_blueprint_memory.db" }
 
+  blueprint-aegis:
+    build: { context: ., dockerfile: blueprints/aegis-compliance-auditor/Dockerfile }
+    ports: ["8021:8021"]
+    environment: { <<: *common-env, PORT: "8021" }
+
   portal:
     build: { context: ., dockerfile: portal/Dockerfile }
     ports: ["3000:3000"]
-    depends_on: [recipe-01, recipe-02, recipe-03, recipe-04, recipe-05, recipe-06, recipe-07, recipe-08, recipe-09, recipe-10, blueprint-ops]
+    depends_on: [recipe-01, recipe-02, recipe-03, recipe-04, recipe-05, recipe-06, recipe-07, recipe-08, recipe-09, recipe-10, blueprint-ops, blueprint-aegis]
     environment:
       NODE_ENV: production
