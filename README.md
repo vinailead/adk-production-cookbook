@@ -62,3 +62,14 @@ To run with live models, copy `.env.example` to `.env` inside any recipe and set
 - [ADR-002: Docs-as-Code Single Source of Truth](docs/adr/002-docs-as-code-pipeline.md)
 - [ADR-003: Zero-Spend Offline Verification & Chaos Testing](docs/adr/003-offline-chaos-verification.md)
 - [AGENTS.md](AGENTS.md)
+
+## Cost preflight
+
+The shared router reserves each attempt’s projected spend before dispatch.
+It estimates input from the serialized prompt and configuration size in UTF-8
+bytes. It uses the configured maximum output tokens when available and budgets
+for 512 output tokens otherwise, without changing provider generation options.
+Set an explicit output limit for predictable budgets. Estimates are conservative
+for text and can differ from billed usage, especially for multimodal inputs.
+The guard reconciles reported usage, including billed failures, and releases
+the reservation before the next provider attempt. Use one guard per request.

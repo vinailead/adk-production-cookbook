@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import AsyncGenerator, Callable
 from dataclasses import dataclass, field
@@ -150,10 +151,7 @@ def classify_exception(provider: str, exc: Exception) -> tuple[bool, str]:
     msg = str(exc).lower()
     if any(tok in msg for tok in ("400", "invalid argument", "bad request", "schema")):
         return False, "client_400_error"
-    if any(
-        tok in msg
-        for tok in ("429", "rate limit", "quota", "resource_exhausted", "too many requests")
-    ):
+    if any(tok in msg for tok in ("429", "rate limit", "quota", "resource_exhausted", "too many requests")):
         return True, "rate_limit_429"
     if any(tok in msg for tok in ("503", "502", "504", "500", "unavailable", "timeout", "timed out")):
         return True, "upstream_5xx_or_timeout"
@@ -186,19 +184,13 @@ class ResilientLlm(BaseLlm):
         self, llm_request: LlmRequest, stream: bool = False
     ) -> AsyncGenerator[LlmResponse, None]:
         if not self.providers:
-            raise AllProvidersExhaustedError(
-                [{"provider": "none", "reason": "No providers configured"}]
-            )
+            raise AllProvidersExhaustedError([{"provider": "none", "reason": "No providers configured"}])
 
         run_ctx = get_run_context()
-        budget_guard = (
-            run_ctx.budget_guard if run_ctx is not None else self.active_budget_guard
-        )
+        budget_guard = run_ctx.budget_guard if run_ctx is not None else self.active_budget_guard
         self.last_failover_events = []
         failures: list[dict[str, str]] = []
-        simulated_failures = (
-            get_simulated_failure_providers() if self.enable_chaos else frozenset()
-        )
+        simulated_failures = get_simulated_failure_providers() if self.enable_chaos else frozenset()
         attempt = 0
 
         for idx, spec in enumerate(self.providers):
@@ -214,8 +206,18 @@ class ResilientLlm(BaseLlm):
             attempt += 1
 
             # In-loop budget pre-check before dispatching to upstream provider
+            reservation = 0.0
             if budget_guard is not None:
-                budget_guard.check_before_call(spec.model_id, estimated_input_tokens=64)
+                # Use a conservative byte estimate for the serialized prompt and tool schemas.
+                # Estimate unspecified output without changing the provider’s generation settings.
+                config = llm_request.config
+                output_limit = config.max_output_tokens or 512
+                payload = {
+                    "contents": [c.model_dump(exclude_none=True) for c in llm_request.contents],
+                    "config": config.model_dump(exclude_none=True),
+                }
+                input_estimate = len(json.dumps(payload, default=str, ensure_ascii=False).encode())
+                reservation = budget_guard.reserve(spec.model_id, input_estimate, output_limit)
 
             try:
                 if spec.name.lower() in simulated_failures or (
@@ -231,9 +233,7 @@ class ResilientLlm(BaseLlm):
                 final_usage_in = 0
                 final_usage_out = 0
 
-                async for response in spec.llm.generate_content_async(
-                    llm_request, stream=stream
-                ):
+                async for response in spec.llm.generate_content_async(llm_request, stream=stream):
                     yielded_any = True
                     usage = getattr(response, "usage_metadata", None)
                     if usage is not None:
@@ -242,9 +242,7 @@ class ResilientLlm(BaseLlm):
                     yield response
 
                 if not yielded_any:
-                    raise ProviderCallError(
-                        spec.name, "Empty response stream from provider", status_code=502
-                    )
+                    raise ProviderCallError(spec.name, "Empty response stream from provider", status_code=502)
 
                 # Record in-loop usage & cost immediately after success
                 if budget_guard is not None and (final_usage_in or final_usage_out):
@@ -304,6 +302,10 @@ class ResilientLlm(BaseLlm):
                 failures.append({"provider": spec.name, "reason": reason})
                 if next_spec is not None:
                     self._emit_failover(spec.name, next_spec.name, reason, attempt, run_ctx)
+
+            finally:
+                if budget_guard is not None:
+                    budget_guard.release(reservation)
 
         raise AllProvidersExhaustedError(failures)
 

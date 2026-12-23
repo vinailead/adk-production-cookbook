@@ -53,9 +53,7 @@ class _FailingLlm(BaseLlm):
 
 
 def _make_request(text: str = "What is our SLA uptime?") -> LlmRequest:
-    return LlmRequest(
-        contents=[types.Content(role="user", parts=[types.Part(text=text)])]
-    )
+    return LlmRequest(contents=[types.Content(role="user", parts=[types.Part(text=text)])])
 
 
 async def test_retriable_503_triggers_failover_and_metrics() -> None:
@@ -281,3 +279,36 @@ def test_rate_limiter_enforces_window() -> None:
     limiter.check("client-a")
     with pytest.raises(RateLimitExceededError):
         limiter.check("client-a")
+
+
+def test_budget_reserves_the_output_and_releases_exact_boundary() -> None:
+    guard = BudgetGuard()
+    guard.limit_usd = guard.estimate_cost("openai/gpt-4o", 100, 512)
+    amount = guard.reserve("openai/gpt-4o", 100, 512)
+    assert guard.snapshot().remaining_usd == 0
+    with pytest.raises(BudgetExceededError):
+        guard.reserve("openai/gpt-4o", 1, 1)
+    guard.release(amount)
+    assert guard.snapshot().remaining_usd == guard.limit_usd
+
+
+@pytest.mark.parametrize(("text", "output_limit"), [("abc" * 10000, 1), ("hi", 10000)])
+async def test_over_budget_request_stops_before_dispatch(text: str, output_limit: int) -> None:
+    guard = BudgetGuard(limit_usd=0.001)
+    router = ResilientLlm(
+        model="resilient/test",
+        providers=[
+            ProviderSpec(
+                name="mock",
+                model_id="mock/gemini-primary",
+                llm=DeterministicMockLlm(model="mock/gemini-primary"),
+                tier="primary",
+            )
+        ],
+    )
+    request = _make_request(text)
+    request.config.max_output_tokens = output_limit
+    with RunContextScope(RequestRunContext(budget_guard=guard)), pytest.raises(BudgetExceededError):
+        _ = [r async for r in router.generate_content_async(request)]
+    assert guard.attempts == 0
+    assert guard.reserved_usd == 0
