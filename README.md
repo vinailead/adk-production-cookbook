@@ -21,6 +21,12 @@ Recorded locally against `bp_cloudpulse_ops` (`:8020`, `PROVIDER_MODE=mock`) and
 
 ![ADK Guardrail, Cross-Provider Failover, and Raw SSE Trace](docs/assets/03-sse-trace.png)
 
+## System Design
+
+![ADK Production Cookbooks System Design](docs/diagrams/system-design.svg)
+
+**[Read full X vs. Y architecture trade-offs →](docs/diagrams/SYSTEM_DESIGN.md)** · [Editable Excalidraw source](docs/diagrams/system-design.excalidraw)
+
 ## Running Domain: CloudPulse SaaS Support & Billing Copilot
 
 Across the 10-step arc, a single B2B SaaS support & billing copilot evolves from a minimal SSE foundation into a grounded, orchestrated, stateful, observable, guarded, MCP-actionable, and CI-evaluated production agent.
