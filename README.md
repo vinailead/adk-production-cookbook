@@ -8,6 +8,19 @@ Unlike single-vendor notebooks, every recipe in this monorepo is a runnable Fast
 - **Live Chaos Failover Testing** (`X-Simulate-Provider-Failure: gemini`) directly from the interactive `/play` SSE console and offline CI suites.
 - **Docs-as-Code Single Source of Truth**: every recipe's `recipe.json` + `README.md` is validated against `schemas/recipe.schema.json` and compiled directly into the Next.js portal.
 
+## Live Demo — Chaos Failover (`$0` Mock Mode)
+
+Recorded locally against `bp_cloudpulse_ops` (`:8020`, `PROVIDER_MODE=mock`) and the Next.js portal (`:3000`) with `X-Simulate-Provider-Failure: gemini`:
+
+![CloudPulse Ops Chaos Failover Demo](docs/assets/cloudpulse-chaos-failover.gif)
+
+- **Watch HD MP4 (841 KB):** [docs/assets/cloudpulse-chaos-failover.mp4](docs/assets/cloudpulse-chaos-failover.mp4)
+- **Catalog Home (10/10 Live Recipes + 2 Blueprints):** [01-portal-catalog.png](docs/assets/01-portal-catalog.png)
+- **Chaos Failover Console:** [02-chaos-failover.png](docs/assets/02-chaos-failover.png)
+- **Live Guardrail + `gemini → claude` Failover + 37-Frame SSE Trace:** [03-sse-trace.png](docs/assets/03-sse-trace.png)
+
+![ADK Guardrail, Cross-Provider Failover, and Raw SSE Trace](docs/assets/03-sse-trace.png)
+
 ## Running Domain: CloudPulse SaaS Support & Billing Copilot
 
 Across the 10-step arc, a single B2B SaaS support & billing copilot evolves from a minimal SSE foundation into a grounded, orchestrated, stateful, observable, guarded, MCP-actionable, and CI-evaluated production agent.
